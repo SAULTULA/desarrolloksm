@@ -153,17 +153,20 @@ body::after {
    Hero Section & Pastel Wave
    ============================================================================ */
 .hero {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 5.25rem 1.5rem 0.5rem;
+  padding: 5.5rem 1.5rem 3rem;
   background: transparent;
   overflow: hidden;
 }
 
 .hero-content {
+  position: relative;
+  z-index: 2;
   max-width: 720px;
   margin: 0 auto;
 }
@@ -183,10 +186,13 @@ body::after {
 }
 
 .hero-wave {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
   width: 100%;
-  max-width: 1440px;
-  height: clamp(80px, 11vw, 130px);
-  margin-top: 1.25rem;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.85;
 }
 
 .hero-wave svg {
@@ -531,7 +537,7 @@ body::after {
     transform: translate3d(0, 0, 0) scaleY(1);
   }
   50% {
-    transform: translate3d(-28px, 6px, 0) scaleY(1.06);
+    transform: translate3d(-55px, 14px, 0) scaleY(1.12);
   }
 }
 
@@ -540,7 +546,7 @@ body::after {
     transform: translate3d(0, 0, 0) scaleY(1);
   }
   50% {
-    transform: translate3d(32px, -6px, 0) scaleY(0.95);
+    transform: translate3d(60px, -14px, 0) scaleY(0.9);
   }
 }
 
@@ -549,7 +555,7 @@ body::after {
     transform: translate3d(0, 0, 0);
   }
   50% {
-    transform: translate3d(-18px, -5px, 0);
+    transform: translate3d(-40px, -12px, 0);
   }
 }
 
@@ -559,17 +565,17 @@ body::after {
 }
 
 .wave-layer--1 {
-  animation: ksmWaveDrift1 14s ease-in-out infinite;
+  animation: ksmWaveDrift1 8s ease-in-out infinite;
 }
 
 .wave-layer--2 {
-  animation: ksmWaveDrift2 18s ease-in-out infinite;
+  animation: ksmWaveDrift2 10s ease-in-out infinite;
 }
 
 .wave-layer--3 {
-  animation: ksmWaveDrift3 22s ease-in-out infinite;
+  animation: ksmWaveDrift3 12s ease-in-out infinite;
 }
 
 .wave-layer--4 {
-  animation: ksmWaveDrift1 16s ease-in-out infinite reverse;
+  animation: ksmWaveDrift1 9s ease-in-out infinite reverse;
 }
