@@ -192,7 +192,7 @@ console.log('%cExploring the Digital Cosmos', 'font-size: 14px; color: #9d4edd;'
 console.log('%c¿Interesado en trabajar con nosotros? Contáctanos!', 'font-size: 12px; color: #ffffff;');
 
 // Embedded Catalog Viewer (opens only when user clicks "Ver Catálogo")
-const CATALOG_URL = 'catalogo/dist/index.html';
+const CATALOG_URL = 'https://catalogo.ksmservicios.com.ar/';
 const catalogViewer = document.getElementById('catalogo');
 const catalogIframe = document.getElementById('catalogIframe');
 const catalogHeaderBtn = document.getElementById('catalogHeaderBtn');
