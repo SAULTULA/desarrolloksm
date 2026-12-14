@@ -47,11 +47,10 @@
             <nav class="nav-menu" id="navMenu">
                 <a href="#inicio" class="nav-link active">Inicio</a>
                 <a href="#servicios" class="nav-link">Servicios</a>
-                <a href="#portfolio" class="nav-link">Portfolio</a>
                 <a href="#contacto" class="nav-link">Contacto</a>
-                <a href="https://catalogo.ksmservicios.com.ar/" class="nav-link nav-link--catalog" target="_blank" rel="noopener" id="navCatalogLink">📋 Catálogo</a>
+                <a href="#catalogo" class="nav-link nav-link--catalog" id="navCatalogLink">📋 Catálogo</a>
             </nav>
-            <a href="https://catalogo.ksmservicios.com.ar/" class="btn-catalog-header" target="_blank" rel="noopener" id="catalogHeaderBtn">Ver Catálogo</a>
+            <button type="button" class="btn-catalog-header" id="catalogHeaderBtn">Ver Catálogo</button>
             <button class="cta-button" id="quoteBtn">Cotizar Proyecto</button>
             <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="navMenu">
                 <span></span>
@@ -70,33 +69,8 @@
         <div class="hero-overlay"></div>
         <div class="hero-content">
             <img src="assets/images/ksm-icon.png" class="hero-logo fade-in" alt="KSM Servicios" width="900" height="296">
-            <h1 class="hero-title fade-in-up">Servicios Inteligentes</h1>
+            <h1 class="hero-title fade-in-up">Desarrollo</h1>
             <p class="hero-subtitle fade-in-up">Transformamos ideas en soluciones tecnológicas innovadoras</p>
-            <div class="hero-buttons fade-in-up">
-                <button class="btn-primary" onclick="scrollToSection('servicios')">
-                    Ver Servicios
-                </button>
-                <button class="btn-secondary" onclick="scrollToSection('contacto')">
-                    Contactar
-                </button>
-                <a href="https://catalogo.ksmservicios.com.ar/" class="btn-catalog" target="_blank" rel="noopener" id="heroCatalogBtn">
-                    <span class="btn-catalog__icon" aria-hidden="true">📋</span> Catálogo de Muestras
-                </a>
-            </div>
-            <div class="hero-stats fade-in-up">
-                <div class="stat">
-                    <span class="stat-number">20+</span>
-                    <span class="stat-label">Proyectos</span>
-                </div>
-                <div class="stat">
-                    <span class="stat-number">100%</span>
-                    <span class="stat-label">Satisfacción</span>
-                </div>
-                <div class="stat">
-                    <span class="stat-number">24/7</span>
-                    <span class="stat-label">Soporte</span>
-                </div>
-            </div>
         </div>
         <div class="scroll-indicator">
             <span>Scroll</span>
@@ -135,111 +109,28 @@
         </div>
     </section>
 
-    <!-- Ecosystem Section (Parent Hub: Stream + Store + Catalog) -->
-    <section class="ecosystem" id="ecosistema">
-        <div class="container">
-            <h2 class="section-title">Ecosistema KSM</h2>
-            <p class="section-subtitle">KSM Servicios es el núcleo que integra nuestras plataformas de Streaming, Apps y Soluciones</p>
-
-            <div class="ecosystem__grid">
-                <article class="ecosystem__card ecosystem__card--stream">
-                    <span class="ecosystem__badge">📻 Streaming &amp; Radio</span>
-                    <h3 class="ecosystem__title">KSM Streaming HD</h3>
-                    <p class="ecosystem__desc">
-                        Servidores de radio online con SonicPanel / Icecast, AutoDJ 24/7, reproductor avanzado y Plan Básico con 1er mes gratis.
-                    </p>
-                    <a href="https://stream.ksmservicios.com.ar/" target="_blank" rel="noopener" class="ecosystem__link">
-                        Ir a KSM Streaming →
-                    </a>
-                </article>
-
-                <article class="ecosystem__card ecosystem__card--store">
-                    <span class="ecosystem__badge">📱 KSM Labs · Apps</span>
-                    <h3 class="ecosystem__title">KSM Store</h3>
-                    <p class="ecosystem__desc">
-                        Tienda oficial de apps Android (.apk) y Web PWA: RadioCelKSM, RadioBOSS Remote, SoundBoard, KSM TV Live, Handie y utilidades.
-                    </p>
-                    <a href="https://store.ksmservicios.com.ar/" target="_blank" rel="noopener" class="ecosystem__link">
-                        Explorar KSM Store →
-                    </a>
-                </article>
-
-                <article class="ecosystem__card ecosystem__card--catalog">
-                    <span class="ecosystem__badge">💻 Demos en Vivo</span>
-                    <h3 class="ecosystem__title">Catálogo de Muestras</h3>
-                    <p class="ecosystem__desc">
-                        Probá nuestras plantillas web, sistemas de gestión y soluciones tecnológicas antes de elegir tu proyecto a medida.
-                    </p>
-                    <a href="https://catalogo.ksmservicios.com.ar/" target="_blank" rel="noopener" class="ecosystem__link">
-                        Ver Catálogo →
-                    </a>
-                </article>
+    <!-- Embedded Catalog Modal / Drawer -->
+    <section class="catalog-viewer" id="catalogo" hidden aria-hidden="true">
+        <div class="catalog-viewer__backdrop" id="catalogBackdrop"></div>
+        <div class="catalog-viewer__panel" role="dialog" aria-modal="true" aria-labelledby="catalogModalTitle">
+            <div class="catalog-viewer__header">
+                <div class="catalog-viewer__title-group">
+                    <span class="catalog-viewer__badge">Catálogo</span>
+                    <h2 class="catalog-viewer__title" id="catalogModalTitle">Muestras y Soluciones</h2>
+                </div>
+                <div class="catalog-viewer__actions">
+                    <a href="catalogo/dist/index.html" target="_blank" rel="noopener" class="catalog-viewer__external">Abrir en nueva pestaña ↗</a>
+                    <button type="button" class="catalog-viewer__close" id="catalogCloseBtn" aria-label="Cerrar catálogo">&times;</button>
+                </div>
             </div>
-        </div>
-    </section>
-
-    <!-- Portfolio Section -->
-    <section class="portfolio" id="portfolio">
-        <div class="container">
-            <h2 class="section-title">Casos de Éxito</h2>
-            <p class="section-subtitle">Proyectos que marcan la diferencia</p>
-            <div class="portfolio-grid">
-                <div class="portfolio-card">
-                    <div class="portfolio-content">
-                        <span class="portfolio-category">ERP</span>
-                        <h3 class="portfolio-title">App Soberana</h3>
-                    </div>
-                    <div class="portfolio-desc">Sistema de control y administracion de negocio (ERP) integral.</div>
-                </div>
-                <div class="portfolio-card">
-                    <div class="portfolio-content">
-                        <span class="portfolio-category">Gestión</span>
-                        <h3 class="portfolio-title">Sistema de Restobares</h3>
-                    </div>
-                    <div class="portfolio-desc">Software completo para control de mesas, pedidos y facturación.</div>
-                </div>
-                <div class="portfolio-card">
-                    <div class="portfolio-content">
-                        <span class="portfolio-category">Plataforma / App</span>
-                        <h3 class="portfolio-title">KSM Logística</h3>
-                    </div>
-                    <div class="portfolio-desc">Plataforma llave en mano para quienes quieran brindar servicio de motomandados o remis.</div>
-                </div>
-                <div class="portfolio-card">
-                    <div class="portfolio-content">
-                        <span class="portfolio-category">Hardware / Software</span>
-                        <h3 class="portfolio-title">Portero QR Intercom</h3>
-                    </div>
-                    <div class="portfolio-desc">Control de acceso seguro mediante códigos QR e intercomunicador.</div>
-                </div>
-                <div class="portfolio-card">
-                    <div class="portfolio-content">
-                        <span class="portfolio-category">Sistema</span>
-                        <h3 class="portfolio-title">KSMAircontrol</h3>
-                    </div>
-                    <div class="portfolio-desc">Gestión y automatización avanzada para emisoras de radio y streaming.</div>
-                </div>
-                <div class="portfolio-card">
-                    <div class="portfolio-content">
-                        <span class="portfolio-category">Entretenimiento</span>
-                        <h3 class="portfolio-title">Request Song</h3>
-                    </div>
-                    <div class="portfolio-desc">Plataforma interactiva para pedir canciones y conectar con DJs.</div>
-                </div>
-                <div class="portfolio-card">
-                    <div class="portfolio-content">
-                        <span class="portfolio-category">Plataforma</span>
-                        <h3 class="portfolio-title">Subastas</h3>
-                    </div>
-                    <div class="portfolio-desc">Sistema robusto en tiempo real para pujas y remates virtuales.</div>
-                </div>
-                <div class="portfolio-card">
-                    <div class="portfolio-content">
-                        <span class="portfolio-category">Herramienta</span>
-                        <h3 class="portfolio-title">Sistema Sorteos</h3>
-                    </div>
-                    <div class="portfolio-desc">Herramienta transparente para la gestión de planillas de sorteos.</div>
-                </div>
+            <div class="catalog-viewer__body">
+                <iframe
+                    id="catalogIframe"
+                    class="catalog-viewer__iframe"
+                    title="Catálogo de Muestras KSM"
+                    loading="lazy"
+                    allowfullscreen>
+                </iframe>
             </div>
         </div>
     </section>
@@ -305,7 +196,6 @@
                     <h4>Empresa</h4>
                     <ul>
                         <li><a href="#servicios">Servicios</a></li>
-                        <li><a href="#portfolio">Portfolio</a></li>
                         <li><a href="#contacto">Contacto</a></li>
                     </ul>
                 </div>

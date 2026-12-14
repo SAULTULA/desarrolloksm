@@ -190,3 +190,42 @@ if ('IntersectionObserver' in window) {
 console.log('%c🌌 KSM Servicios', 'font-size: 20px; color: #00d4ff; font-weight: bold;');
 console.log('%cExploring the Digital Cosmos', 'font-size: 14px; color: #9d4edd;');
 console.log('%c¿Interesado en trabajar con nosotros? Contáctanos!', 'font-size: 12px; color: #ffffff;');
+
+// Embedded Catalog Viewer (opens only when user clicks "Ver Catálogo")
+const CATALOG_URL = 'catalogo/dist/index.html';
+const catalogViewer = document.getElementById('catalogo');
+const catalogIframe = document.getElementById('catalogIframe');
+const catalogHeaderBtn = document.getElementById('catalogHeaderBtn');
+const navCatalogLink = document.getElementById('navCatalogLink');
+const catalogCloseBtn = document.getElementById('catalogCloseBtn');
+const catalogBackdrop = document.getElementById('catalogBackdrop');
+
+function openCatalogViewer(event) {
+    if (event) event.preventDefault();
+    if (!catalogViewer || !catalogIframe) return;
+
+    if (!catalogIframe.getAttribute('src')) {
+        catalogIframe.setAttribute('src', CATALOG_URL);
+    }
+    catalogViewer.hidden = false;
+    catalogViewer.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeCatalogViewer() {
+    if (!catalogViewer) return;
+    catalogViewer.hidden = true;
+    catalogViewer.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+}
+
+catalogHeaderBtn?.addEventListener('click', openCatalogViewer);
+navCatalogLink?.addEventListener('click', openCatalogViewer);
+catalogCloseBtn?.addEventListener('click', closeCatalogViewer);
+catalogBackdrop?.addEventListener('click', closeCatalogViewer);
+
+document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && catalogViewer && !catalogViewer.hidden) {
+        closeCatalogViewer();
+    }
+});
